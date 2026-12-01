@@ -1,0 +1,5 @@
+[0:v]scale=2160:3840,zoompan=z='min(zoom+0.00045,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1920:fps=30,format=yuv420p,setsar=1[v0];
+[1:v]scale=2160:3840,zoompan=z='if(eq(on,0),1.12,max(zoom-0.00045,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1920:fps=30,format=yuv420p,setsar=1[v1];
+[v0][v1]xfade=transition=fade:duration=1:offset=7[vx];
+[vx]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='MY AGENT DESK':fontsize=84:fontcolor=white:borderw=3:bordercolor=black@0.6:x=(w-text_w)/2:y=h*0.10:alpha='if(lt(t,2),(t-0.5)/1.5,if(lt(t,6.5),1,(7.5-t)/1))'[vt];
+[vt]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Built by Momo - make.fun':fontsize=48:fontcolor=white:borderw=2:bordercolor=black@0.6:x=(w-text_w)/2:y=h*0.86:alpha='if(lt(t,10.5),(t-9)/1.5,1)'[vout]
